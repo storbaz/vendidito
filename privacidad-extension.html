@@ -45,7 +45,7 @@
       <div class="hero-copy">
         <span class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.4 3.1 7.6 7.5 9.5 4.4-1.9 7.5-5.1 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg> Privado por diseño · Sin cuenta</span>
         <h1>La extensión, sin letra pequeña</h1>
-        <p class="lede">Vendidito funciona dentro de tu navegador. No hay cuenta, no hay servidor propio y nada —ni siquiera la clave de Pro— se envía a ninguna API. Esta página explica exactamente qué toca y qué no.</p>
+        <p class="lede">Vendidito funciona dentro de tu navegador. No hay cuenta ni servidor propio, y tus anuncios y mensajes no se envían a nadie. Si compras Pro, solo se envía la clave a Polar para comprobarla. Esta página explica exactamente qué toca y qué no.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#generador">Generar mi anuncio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
           <a class="button button-ghost" href="como-funciona.html">Ver cómo funciona</a>
@@ -79,7 +79,7 @@
         <div><span>Anuncios enviados</span><strong>0</strong></div>
         <div><span>Telemetría</span><strong>No</strong></div>
       </div>
-      <p class="muted-note">Última actualización: 15 de noviembre de 2026. Versión de la extensión: 1.2.1.</p>
+      <p class="muted-note">Última actualización: 23 de diciembre de 2026. Versión de la extensión: 1.3.0.</p>
       <h2>Qué datos usa</h2>
       <p>La extensión usa los datos que escribes en su panel (categoría, artículo, marca, modelo, talla, color, estado, plataforma, objetivo, zona, defectos, extras y precios comparables) y los campos visibles del formulario de publicación que tienes abierto (título, descripción, precio, marca, talla, color y estado).</p>
       <p>Si usas la pestaña Responder, también procesa el texto del comprador que pegas voluntariamente y tu precio mínimo. Ese texto se usa solo para preparar las respuestas y no se guarda.</p>
@@ -104,10 +104,11 @@
         </tbody>
       </table>
       <h2>Vendidito Pro y tu clave</h2>
-      <p>La clave de Pro se verifica dentro del navegador con una firma criptográfica: la extensión lleva la clave pública y no necesita contactar con ningún servidor. No sale de tu equipo ni el anuncio, ni el mensaje del comprador, ni la clave, ni tu email.</p>
-      <p>La clave se guarda solo en el navegador donde la pegas. Puedes usar la misma clave en todos tus navegadores y borrarla desde «Desactivar en este navegador». El pago se hace en una página externa, con su propia política de privacidad; Vendidito no recibe datos bancarios ni de pago.</p>
+      <p>Al activar Pro, y después una vez cada siete días como mucho mientras usas la extensión, la clave se envía a <a href="https://polar.sh/legal/privacy-policy">Polar</a>, el servicio que cobra y entrega las claves, para comprobar que sigue siendo válida. Con la clave no se envían ni tus anuncios ni los mensajes del comprador. Como en cualquier conexión, Polar recibe también tu dirección IP. Sin conexión, Pro sigue funcionando con la última comprobación.</p>
+      <p>Las claves que empiezan por <code>VD1</code> se comprueban dentro del navegador y no se envían.</p>
+      <p>La clave se guarda solo en el navegador donde la pegas. Puedes usar la misma clave en todos tus navegadores y borrarla desde «Desactivar en este navegador». El pago se hace en la página de Polar, con su propia política de privacidad. No recibimos tus datos bancarios; sí podemos ver tu email y tu compra para darte soporte.</p>
       <h2>Qué sale de tu navegador</h2>
-      <p>Nada. El texto de tus anuncios y mensajes no sale nunca y la clave de Pro tampoco. La extensión no incluye analítica, no muestra anuncios y no llama a APIs de inteligencia artificial. Todo el código va dentro del paquete y no se descarga código remoto.</p>
+      <p>Solo la clave de Pro, si la usas, para comprobarla en Polar. El texto de tus anuncios y mensajes no sale nunca. La extensión no incluye analítica, no muestra anuncios y no llama a APIs de inteligencia artificial. Todo el código va dentro del paquete y no se descarga código remoto.</p>
       <h2>Permisos y por qué</h2>
       <ul>
         <li><strong>Almacenamiento:</strong> guardar tus ajustes, el borrador y la licencia en tu navegador.</li>
@@ -123,7 +124,7 @@
       <h2>Cambios</h2>
       <p>Si una versión futura añade una función que necesite enviar datos (por ejemplo, IA en la nube), se avisará antes, será opcional y esta política se actualizará. La fecha de arriba indica la última revisión.</p>
       <h2>Contacto</h2>
-      <p>Vendidito es un proyecto independiente. Para dudas de privacidad, abre una incidencia en <a href="https://github.com/storbaz/vendidito/issues">github.com/storbaz/vendidito/issues</a>. No estamos afiliados a Vinted ni a Wallapop; sus marcas pertenecen a sus titulares.</p>
+      <p>Vendidito es un proyecto independiente. Para dudas de privacidad, escribe a <a href="mailto:eliosnegtur@gmail.com">eliosnegtur@gmail.com</a> o abre una incidencia en <a href="https://github.com/storbaz/vendidito/issues">github.com/storbaz/vendidito/issues</a>. No estamos afiliados a Vinted ni a Wallapop; sus marcas pertenecen a sus titulares.</p>
     </div></section>
 </main>
 
