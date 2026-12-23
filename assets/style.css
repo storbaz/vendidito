@@ -274,7 +274,7 @@ input::placeholder, textarea::placeholder { color: color-mix(in srgb, var(--mute
 /* ---------- Why / features ---------- */
 
 .why-section { background: var(--bg-soft); border-block: 1px solid var(--line); }
-.feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.feature-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
 .feature-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.3rem; box-shadow: var(--shadow-soft); }
 .feature-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; margin-bottom: .8rem; }
 .feature-icon svg { width: 22px; height: 22px; }
@@ -456,4 +456,59 @@ input::placeholder, textarea::placeholder { color: color-mix(in srgb, var(--mute
 
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; transition: none !important; }
+}
+
+/* ---------- Cuentas para revendedores ---------- */
+.ledger-intro { padding: clamp(1.8rem, 4vw, 3rem) 0 1.4rem; }
+.ledger-intro h1 { font-size: clamp(1.8rem, 4vw, 2.7rem); margin: 0 0 .6rem; }
+.ledger-intro p { color: var(--muted); max-width: 68ch; margin: 0; }
+.ledger-lang { margin-left: auto; font-size: .86rem; font-weight: 700; }
+.nav:not(:empty) + .ledger-lang { margin-left: 0; }
+.ledger-bar { display: flex; flex-wrap: wrap; align-items: end; gap: .8rem; }
+.ledger-bar .button { margin-right: auto; }
+.ledger-msg { min-height: 1.6em; margin: .5rem 0; font-size: .88rem; color: var(--muted); }
+.ledger-msg.is-error, .ledger-form-error { color: #c0341d; }
+.ledger-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem 1.5rem; padding: 1.3rem 1.4rem; }
+.ledger-stat { display: grid; align-content: start; min-width: 0; }
+.ledger-stat span { font-size: .88rem; font-weight: 700; }
+.ledger-stat strong { font-size: 1.5rem; line-height: 1.35; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.ledger-stat small, .ledger-dialog small { color: var(--muted); font-size: .8rem; line-height: 1.4; }
+.ledger-list { margin-top: 1rem; padding: .5rem 1rem; }
+.ledger-scroll { overflow-x: auto; }
+.ledger-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.ledger-table th, .ledger-table td { text-align: left; padding: .65rem .55rem; border-bottom: 1px solid var(--line); }
+.ledger-table th { color: var(--muted); font-size: .8rem; white-space: nowrap; }
+.ledger-table td:first-child { min-width: 9rem; overflow-wrap: anywhere; }
+.ledger-table tr:last-child td { border-bottom: 0; }
+.ledger-table .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.is-gain { color: #17703f; }
+.is-loss { color: #c0341d; }
+.ledger-actions { display: flex; gap: .7rem; white-space: nowrap; }
+.ledger-actions button { background: none; border: 0; padding: .3rem 0; color: var(--blue); cursor: pointer; text-decoration: underline; }
+.ledger-empty { text-align: center; color: var(--muted); padding: 1.6rem 1rem; margin: 0; }
+.ledger-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+.ledger-group { padding: 1rem 1.2rem; min-width: 0; }
+.ledger-group h2 { font-size: 1.1rem; margin: 0 0 .4rem; }
+.ledger-group td:first-child { min-width: 0; }
+.ledger-note { color: var(--muted); font-size: .88rem; max-width: 78ch; margin: 1rem 0 0; }
+.ledger-files { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.4rem; }
+.ledger-files .button:disabled { opacity: .5; cursor: not-allowed; }
+.ledger-dialog { width: min(620px, 100% - 1.6rem); border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); color: var(--ink); padding: 1.4rem; }
+.ledger-dialog::backdrop { background: rgba(11, 18, 32, .55); }
+.ledger-dialog h2 { font-size: 1.3rem; margin: 0 0 1rem; }
+.ledger-dialog .field { align-content: start; }
+.ledger-dialog fieldset { border: 0; border-top: 1px solid var(--line); margin: 1.2rem 0 0; padding: .9rem 0 0; min-width: 0; }
+.ledger-dialog legend { padding: 0 .6rem 0 0; font-weight: 700; font-size: .92rem; }
+.ledger-form-error { min-height: 1.5em; margin: .8rem 0 0; font-size: .88rem; }
+.ledger-dialog .form-actions { margin-top: .3rem; }
+@media (max-width: 680px) {
+  .ledger-stats { grid-template-columns: 1fr 1fr; }
+  .ledger-stat strong { font-size: 1.2rem; }
+  .ledger-groups { grid-template-columns: 1fr; }
+  .ledger-bar .button { width: 100%; }
+  .ledger-bar .field { flex: 1 1 28%; }
+}
+@media (prefers-color-scheme: dark) {
+  .is-gain { color: #8fe8b5; }
+  .is-loss, .ledger-msg.is-error, .ledger-form-error { color: #ff9a82; }
 }

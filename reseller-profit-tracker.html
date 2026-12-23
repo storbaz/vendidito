@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Reseller Profit Tracker for Vinted, eBay &amp; Depop</title>
+<meta name="description" content="Track what you buy and sell on Vinted, eBay, Depop, Poshmark or Mercari and see your real profit. Free, no account, exports to Excel and Google Sheets.">
+<link rel="canonical" href="https://storbaz.github.io/vendidito/reseller-profit-tracker.html">
+<link rel="alternate" hreflang="es" href="https://storbaz.github.io/vendidito/cuentas-para-revendedores.html">
+<link rel="alternate" hreflang="en" href="https://storbaz.github.io/vendidito/reseller-profit-tracker.html">
+<link rel="alternate" hreflang="x-default" href="https://storbaz.github.io/vendidito/reseller-profit-tracker.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0b1220">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Vendidito">
+<meta property="og:title" content="Free Reseller Profit Tracker for Vinted, eBay &amp; Depop">
+<meta property="og:description" content="Track what you buy and sell on Vinted, eBay, Depop, Poshmark or Mercari and see your real profit. Free, no account, exports to Excel and Google Sheets.">
+<meta property="og:url" content="https://storbaz.github.io/vendidito/reseller-profit-tracker.html">
+<meta property="og:image" content="https://storbaz.github.io/vendidito/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css?v=2">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Free Reseller Profit Tracker for Vinted, eBay & Depop","url":"https://storbaz.github.io/vendidito/reseller-profit-tracker.html","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Track what you buy and sell on Vinted, eBay, Depop, Poshmark or Mercari and see your real profit. Free, no account, exports to Excel and Google Sheets.","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is profit calculated?","acceptedAnswer":{"@type":"Answer","text":"Sale price minus platform fees, the shipping you paid and what the item cost you."}},{"@type":"Question","name":"Which platforms and currencies does it support?","acceptedAnswer":{"@type":"Answer","text":"Any platform: pick one from the list or type your own. You can use US dollars, pounds, euros, Canadian or Australian dollars and most Latin American currencies. Each ledger uses one currency and doesn’t convert amounts."}},{"@type":"Question","name":"Does it fill in the fees for me?","acceptedAnswer":{"@type":"Answer","text":"Vinted doesn’t charge sellers a fee, so it suggests 0. In US dollars it also suggests an estimate for eBay, Poshmark, Mercari and Depop. Everywhere else, copy the fee from your sale details."}},{"@type":"Question","name":"Can I open it in Excel or Google Sheets?","acceptedAnswer":{"@type":"Answer","text":"Yes. “Download for Excel” creates a CSV file with all your items that opens in Excel, Google Sheets or LibreOffice."}},{"@type":"Question","name":"Who can see my numbers?","acceptedAnswer":{"@type":"Answer","text":"Only you. The data stays in your browser and isn’t sent to any server. That also means it won’t show up on another device unless you restore a backup there."}},{"@type":"Question","name":"Does it replace an accountant?","acceptedAnswer":{"@type":"Answer","text":"No. It keeps your numbers in order, but it doesn’t work out taxes and isn’t tax advice."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#ledger">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="reseller-profit-tracker.html"><img src="assets/icon.svg" alt="" width="34" height="34"><span>Vendidito</span></a>
+    <nav class="nav"></nav>
+    <a class="ledger-lang" href="cuentas-para-revendedores.html" lang="es">Español</a>
+  </div>
+</header>
+
+<main>
+  <section class="wrap ledger-intro">
+    <h1>See what you really make reselling</h1>
+    <p>Log what each item cost and what it sold for. You get your profit after fees and shipping, plus the cash tied up in unsold stock. A free alternative to a reseller spreadsheet, with no account.</p>
+  </section>
+
+  <section class="wrap" id="ledger">
+    <div class="ledger-bar">
+      <button class="button button-primary" id="ledger-add" type="button">Add item</button>
+      <label class="field"><span>Year sold</span><select id="ledger-year"></select></label>
+      <label class="field"><span>Show</span><select id="ledger-filter"><option value="all">All</option><option value="stock">In stock</option><option value="sold">Sold</option></select></label>
+      <label class="field"><span>Currency</span><select id="ledger-currency"><option>EUR</option><option>USD</option><option>GBP</option><option>MXN</option><option>ARS</option><option>COP</option><option>CLP</option><option>PEN</option><option>UYU</option><option>BOB</option><option>PYG</option><option>CRC</option><option>DOP</option><option>GTQ</option><option>HNL</option><option>NIO</option><option>VES</option><option>BRL</option><option>CAD</option><option>AUD</option></select></label>
+    </div>
+    <p class="ledger-msg" id="ledger-msg" role="status"></p>
+
+    <div class="panel ledger-stats">
+      <div class="ledger-stat"><span>Net profit</span><strong id="k-net">—</strong><small>After cost, fees and shipping</small></div>
+      <div class="ledger-stat"><span>Sales</span><strong id="k-revenue">—</strong><small id="k-sold"></small></div>
+      <div class="ledger-stat"><span>Margin</span><strong id="k-margin">—</strong><small>Profit as a share of sales</small></div>
+      <div class="ledger-stat"><span>Return on cost</span><strong id="k-roi">—</strong><small>Profit as a share of what you paid</small></div>
+      <div class="ledger-stat"><span>Cash in stock</span><strong id="k-stock">—</strong><small id="k-stock-count"></small></div>
+      <div class="ledger-stat"><span>Days to sell</span><strong id="k-days">—</strong><small>On average</small></div>
+    </div>
+
+    <div class="panel ledger-list">
+      <div class="ledger-scroll">
+        <table class="ledger-table" id="ledger-table" hidden>
+          <thead><tr><th>Item</th><th>Platform</th><th>Bought</th><th class="num">Cost</th><th>Sold</th><th class="num">Price</th><th class="num">Profit</th><th>Actions</th></tr></thead>
+          <tbody id="ledger-rows"></tbody>
+        </table>
+      </div>
+      <p class="ledger-empty" id="ledger-empty"></p>
+    </div>
+
+    <div id="ledger-breakdown" hidden>
+      <div class="ledger-groups">
+        <div class="panel ledger-group"><h2>By platform</h2><div class="ledger-scroll"><table class="ledger-table"><thead><tr><th>Platform</th><th class="num">Items sold</th><th class="num">Sales</th><th class="num">Profit</th></tr></thead><tbody id="ledger-platforms"></tbody></table></div></div>
+        <div class="panel ledger-group"><h2>By month</h2><div class="ledger-scroll"><table class="ledger-table"><thead><tr><th>Month</th><th class="num">Items sold</th><th class="num">Sales</th><th class="num">Profit</th></tr></thead><tbody id="ledger-months"></tbody></table></div></div>
+      </div>
+    </div>
+    <p class="ledger-note" id="ledger-tax" hidden><strong>If you sell in the European Union:</strong> each platform reports sellers who reach 30 sales or go over €2,000 in a year to the tax office. Being reported doesn’t mean you owe tax. Pick a year above to see where you stand on each one.</p>
+
+    <div class="ledger-files">
+      <button class="button button-soft" id="ledger-csv" type="button">Download for Excel</button>
+      <button class="button button-soft" id="ledger-backup" type="button">Save a backup</button>
+      <button class="button button-soft" id="ledger-restore" type="button">Restore a backup</button>
+      <input id="ledger-restore-file" type="file" accept=".json,application/json" hidden>
+    </div>
+    <p class="ledger-note">Your data is stored only in this browser. Clearing your browsing data erases it, so save a backup now and then.</p>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><h2>Questions and answers</h2></div>
+      <div class="faq"><details><summary>How is profit calculated?</summary><p>Sale price minus platform fees, the shipping you paid and what the item cost you.</p></details><details><summary>Which platforms and currencies does it support?</summary><p>Any platform: pick one from the list or type your own. You can use US dollars, pounds, euros, Canadian or Australian dollars and most Latin American currencies. Each ledger uses one currency and doesn’t convert amounts.</p></details><details><summary>Does it fill in the fees for me?</summary><p>Vinted doesn’t charge sellers a fee, so it suggests 0. In US dollars it also suggests an estimate for eBay, Poshmark, Mercari and Depop. Everywhere else, copy the fee from your sale details.</p></details><details><summary>Can I open it in Excel or Google Sheets?</summary><p>Yes. “Download for Excel” creates a CSV file with all your items that opens in Excel, Google Sheets or LibreOffice.</p></details><details><summary>Who can see my numbers?</summary><p>Only you. The data stays in your browser and isn’t sent to any server. That also means it won’t show up on another device unless you restore a backup there.</p></details><details><summary>Does it replace an accountant?</summary><p>No. It keeps your numbers in order, but it doesn’t work out taxes and isn’t tax advice.</p></details></div>
+    </div>
+  </section>
+</main>
+
+<dialog class="ledger-dialog" id="ledger-dialog" aria-labelledby="ledger-form-title">
+  <form id="ledger-form" novalidate autocomplete="off">
+    <h2 id="ledger-form-title">Add item</h2>
+    <div class="fields">
+      <label class="field field-full"><span>Item</span><input name="name" type="text" maxlength="120" placeholder="Levi’s denim jacket"></label>
+      <label class="field"><span>Date bought</span><input name="bought" type="date"></label>
+      <label class="field"><span>What it cost you</span><input name="cost" type="number" min="0" step="0.01" inputmode="decimal"><small>Include repairs and what you paid to receive it.</small></label>
+      <label class="field field-full"><span>Platform</span><input name="platform" type="text" maxlength="40" list="ledger-platform-list"></label>
+    </div>
+    <datalist id="ledger-platform-list"><option value="Vinted"><option value="Wallapop"><option value="Mercado Libre"><option value="Facebook Marketplace"><option value="eBay"><option value="Depop"><option value="Poshmark"><option value="Mercari"><option value="Etsy"><option value="Milanuncios"></datalist>
+    <fieldset>
+      <legend>Sale (leave empty if it hasn’t sold yet)</legend>
+      <div class="fields">
+        <label class="field"><span>Sale price</span><input name="price" type="number" min="0" step="0.01" inputmode="decimal"></label>
+        <label class="field"><span>Date sold</span><input name="sold" type="date"></label>
+        <label class="field"><span>Fees</span><input name="fees" type="number" min="0" step="0.01" inputmode="decimal"><small>Check this amount: when we suggest one, it’s an estimate.</small></label>
+        <label class="field"><span>Shipping you paid</span><input name="shipping" type="number" min="0" step="0.01" inputmode="decimal"></label>
+      </div>
+    </fieldset>
+    <p class="ledger-form-error" id="ledger-form-error" role="alert"></p>
+    <div class="form-actions">
+      <button class="button button-primary" type="submit">Save</button>
+      <button class="button button-soft" id="ledger-cancel" type="button">Cancel</button>
+    </div>
+  </form>
+</dialog>
+
+<script type="application/json" id="ledger-i18n">{"lang":"en","locale":"en-US","currency":"USD","file":"reseller-profit","allYears":"All years","soldCount":"{n} sold","stockCount":"{n} unsold","edit":"Edit","sell":"Mark sold or edit","remove":"Delete","inStock":"In stock","noPlatform":"No platform","empty":"No items yet. Add your first one to see your profit.","noMatches":"No items match this filter.","addTitle":"Add item","editTitle":"Edit item","confirmRemove":"Delete “{name}”? This can’t be undone.","csv":["Item","Platform","Date bought","Cost","Date sold","Sale price","Fees","Shipping","Profit","Days to sell"],"msg":{"saved":"Saved in this browser.","removed":"Item deleted.","restored":"Backup restored: {n} items.","badFile":"That file isn’t a valid backup. Use the .json file you downloaded here.","otherCurrency":"That backup is in {c}. Switch to the same currency and try again.","noSave":"Your browser didn’t allow saving. Check that you’re not in private mode and that there’s free space.","unreadable":"The saved data can’t be read. We haven’t changed it; restore a backup in another browser."},"err":{"name":"Enter the item name.","bought":"Enter the date you bought it.","amount":"Enter a valid amount, not negative and with two decimals at most.","cost":"Enter what it cost you. If it was free, enter 0.","price":"Enter the sale price or clear the date.","sold":"Enter the date it sold.","order":"The sale can’t be earlier than the purchase."}}</script>
+<script src="assets/ledger.js?v=2" defer></script>
+</body>
+</html>
