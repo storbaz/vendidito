@@ -3,123 +3,57 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cuentas para revendedores: ganancias e inventario gratis</title>
-<meta name="description" content="Apunta lo que compras y vendes en Vinted, Wallapop, Mercado Libre o eBay y mira tu ganancia real. Gratis, sin cuenta y con exportación a Excel.">
-<link rel="canonical" href="https://storbaz.github.io/vendidito/cuentas-para-revendedores.html">
-<link rel="alternate" hreflang="es" href="https://storbaz.github.io/vendidito/cuentas-para-revendedores.html">
-<link rel="alternate" hreflang="en" href="https://storbaz.github.io/vendidito/reseller-profit-tracker.html">
-<link rel="alternate" hreflang="x-default" href="https://storbaz.github.io/vendidito/reseller-profit-tracker.html">
-<meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#0b1220">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="es_ES">
-<meta property="og:site_name" content="Vendidito">
-<meta property="og:title" content="Cuentas para revendedores: ganancias e inventario gratis">
-<meta property="og:description" content="Apunta lo que compras y vendes en Vinted, Wallapop, Mercado Libre o eBay y mira tu ganancia real. Gratis, sin cuenta y con exportación a Excel.">
-<meta property="og:url" content="https://storbaz.github.io/vendidito/cuentas-para-revendedores.html">
-<meta property="og:image" content="https://storbaz.github.io/vendidito/assets/og.png">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=2">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Cuentas para revendedores: ganancias e inventario gratis","url":"https://storbaz.github.io/vendidito/cuentas-para-revendedores.html","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Apunta lo que compras y vendes en Vinted, Wallapop, Mercado Libre o eBay y mira tu ganancia real. Gratis, sin cuenta y con exportación a Excel.","inLanguage":"es","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cómo se calcula la ganancia?","acceptedAnswer":{"@type":"Answer","text":"Al precio de venta se le restan las comisiones, el envío que pagaste tú y lo que te costó el artículo."}},{"@type":"Question","name":"¿Sirve para mi país?","acceptedAnswer":{"@type":"Answer","text":"Sí. Puedes elegir euros, dólares, pesos mexicanos, argentinos, colombianos, chilenos o uruguayos, soles y otras monedas, y escribir cualquier plataforma. Cada cuaderno usa una sola moneda y no convierte importes."}},{"@type":"Question","name":"¿Tengo que apuntar las comisiones?","acceptedAnswer":{"@type":"Answer","text":"Sí, casi siempre. Vinted no cobra comisión al vendedor, así que ahí proponemos 0. Para eBay, Poshmark, Mercari y Depop en dólares proponemos una cifra aproximada de Estados Unidos. En el resto, mira la comisión en el detalle de tu venta."}},{"@type":"Question","name":"¿Puedo pasarlo a Excel o a Google Sheets?","acceptedAnswer":{"@type":"Answer","text":"Sí. «Descargar para Excel» genera un archivo CSV con todos tus artículos, que se abre en Excel, Google Sheets o LibreOffice."}},{"@type":"Question","name":"¿Quién ve mis cuentas?","acceptedAnswer":{"@type":"Answer","text":"Nadie más que tú. Los datos se quedan en tu navegador y no se envían a ningún servidor. Por eso no aparecen en otro dispositivo si no llevas allí una copia de seguridad."}},{"@type":"Question","name":"¿Sustituye a un gestor?","acceptedAnswer":{"@type":"Answer","text":"No. Te ayuda a tener los números ordenados, pero no calcula impuestos ni es asesoramiento fiscal."}}]}]}</script>
+<title>Vendidito se ha mudado</title>
+<link rel="canonical" href="https://vendidito.storbaz.com/cuentas-para-revendedores">
+<noscript><meta http-equiv="refresh" content="0; url=https://vendidito.storbaz.com/cuentas-para-revendedores"></noscript>
+<script>
+const read = (key) => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
+const ledger = read("vlLedger"), draft = read("Vendidito.draft.v1");
+const items = Array.isArray(ledger?.items) ? ledger.items.length : 0;
+if (!items && !draft?.item) location.replace("https://vendidito.storbaz.com/cuentas-para-revendedores" + location.hash);
+</script>
+<style>
+body { max-width: 40rem; margin: 3rem auto; padding: 0 1.25rem; font: 1.0625rem/1.6 "Segoe UI", system-ui, sans-serif; color: #0b1220; background: #f6f4ee; }
+a { color: #0b4f8a; } li { margin: .5rem 0; } [hidden] { display: none; }
+button { font: inherit; font-weight: 600; padding: .5rem 1rem; border: 0; border-radius: .5rem; color: #fff; background: #0b1220; cursor: pointer; }
+textarea { box-sizing: border-box; width: 100%; font: inherit; }
+</style>
 </head>
 <body>
-<a class="skip" href="#ledger">Saltar al contenido</a>
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="index.html"><img src="assets/icon.svg" alt="" width="34" height="34"><span>Vendidito</span></a>
-    <nav class="nav"><a href="index.html">Inicio</a><a href="precios.html">Precios</a><a href="index.html#guias">Guías</a></nav>
-    <a class="ledger-lang" href="reseller-profit-tracker.html" lang="en">English</a>
-  </div>
-</header>
-
-<main>
-  <section class="wrap ledger-intro">
-    <h1>Cuánto ganas de verdad revendiendo</h1>
-    <p>Apunta lo que te costó cada artículo y por cuánto lo vendiste. Verás tu ganancia después de comisiones y envíos, y el dinero que tienes parado en stock. Gratis y sin cuenta.</p>
-  </section>
-
-  <section class="wrap" id="ledger">
-    <div class="ledger-bar">
-      <button class="button button-primary" id="ledger-add" type="button">Añadir artículo</button>
-      <label class="field"><span>Año de venta</span><select id="ledger-year"></select></label>
-      <label class="field"><span>Mostrar</span><select id="ledger-filter"><option value="all">Todo</option><option value="stock">En stock</option><option value="sold">Vendido</option></select></label>
-      <label class="field"><span>Moneda</span><select id="ledger-currency"><option>EUR</option><option>USD</option><option>GBP</option><option>MXN</option><option>ARS</option><option>COP</option><option>CLP</option><option>PEN</option><option>UYU</option><option>BOB</option><option>PYG</option><option>CRC</option><option>DOP</option><option>GTQ</option><option>HNL</option><option>NIO</option><option>VES</option><option>BRL</option><option>CAD</option><option>AUD</option></select></label>
-    </div>
-    <p class="ledger-msg" id="ledger-msg" role="status"></p>
-
-    <div class="panel ledger-stats">
-      <div class="ledger-stat"><span>Ganancia neta</span><strong id="k-net">—</strong><small>Después de coste, comisiones y envío</small></div>
-      <div class="ledger-stat"><span>Ventas</span><strong id="k-revenue">—</strong><small id="k-sold"></small></div>
-      <div class="ledger-stat"><span>Margen</span><strong id="k-margin">—</strong><small>Ganancia sobre lo vendido</small></div>
-      <div class="ledger-stat"><span>Rentabilidad</span><strong id="k-roi">—</strong><small>Ganancia sobre lo que te costó</small></div>
-      <div class="ledger-stat"><span>Dinero en stock</span><strong id="k-stock">—</strong><small id="k-stock-count"></small></div>
-      <div class="ledger-stat"><span>Días hasta vender</span><strong id="k-days">—</strong><small>De media</small></div>
-    </div>
-
-    <div class="panel ledger-list">
-      <div class="ledger-scroll">
-        <table class="ledger-table" id="ledger-table" hidden>
-          <thead><tr><th>Artículo</th><th>Plataforma</th><th>Compra</th><th class="num">Coste</th><th>Venta</th><th class="num">Precio</th><th class="num">Ganancia</th><th>Acciones</th></tr></thead>
-          <tbody id="ledger-rows"></tbody>
-        </table>
-      </div>
-      <p class="ledger-empty" id="ledger-empty"></p>
-    </div>
-
-    <div id="ledger-breakdown" hidden>
-      <div class="ledger-groups">
-        <div class="panel ledger-group"><h2>Por plataforma</h2><div class="ledger-scroll"><table class="ledger-table"><thead><tr><th>Plataforma</th><th class="num">Ventas</th><th class="num">Ingresos</th><th class="num">Ganancia</th></tr></thead><tbody id="ledger-platforms"></tbody></table></div></div>
-        <div class="panel ledger-group"><h2>Por mes</h2><div class="ledger-scroll"><table class="ledger-table"><thead><tr><th>Mes</th><th class="num">Ventas</th><th class="num">Ingresos</th><th class="num">Ganancia</th></tr></thead><tbody id="ledger-months"></tbody></table></div></div>
-      </div>
-    </div>
-    <p class="ledger-note" id="ledger-tax" hidden><strong>Si vendes en la Unión Europea:</strong> cada plataforma informa a Hacienda de quien llega a 30 ventas o pasa de 2.000 € en un año. Que informe no significa que tengas que pagar. Elige un año arriba para ver cómo vas en cada una.</p>
-
-    <div class="ledger-files">
-      <button class="button button-soft" id="ledger-csv" type="button">Descargar para Excel</button>
-      <button class="button button-soft" id="ledger-backup" type="button">Copia de seguridad</button>
-      <button class="button button-soft" id="ledger-restore" type="button">Recuperar copia</button>
-      <input id="ledger-restore-file" type="file" accept=".json,application/json" hidden>
-    </div>
-    <p class="ledger-note">Tus datos se guardan solo en este navegador. Si borras los datos de navegación se pierden, así que descarga una copia de vez en cuando.</p>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head"><h2>Preguntas frecuentes</h2></div>
-      <div class="faq"><details><summary>¿Cómo se calcula la ganancia?</summary><p>Al precio de venta se le restan las comisiones, el envío que pagaste tú y lo que te costó el artículo.</p></details><details><summary>¿Sirve para mi país?</summary><p>Sí. Puedes elegir euros, dólares, pesos mexicanos, argentinos, colombianos, chilenos o uruguayos, soles y otras monedas, y escribir cualquier plataforma. Cada cuaderno usa una sola moneda y no convierte importes.</p></details><details><summary>¿Tengo que apuntar las comisiones?</summary><p>Sí, casi siempre. Vinted no cobra comisión al vendedor, así que ahí proponemos 0. Para eBay, Poshmark, Mercari y Depop en dólares proponemos una cifra aproximada de Estados Unidos. En el resto, mira la comisión en el detalle de tu venta.</p></details><details><summary>¿Puedo pasarlo a Excel o a Google Sheets?</summary><p>Sí. «Descargar para Excel» genera un archivo CSV con todos tus artículos, que se abre en Excel, Google Sheets o LibreOffice.</p></details><details><summary>¿Quién ve mis cuentas?</summary><p>Nadie más que tú. Los datos se quedan en tu navegador y no se envían a ningún servidor. Por eso no aparecen en otro dispositivo si no llevas allí una copia de seguridad.</p></details><details><summary>¿Sustituye a un gestor?</summary><p>No. Te ayuda a tener los números ordenados, pero no calcula impuestos ni es asesoramiento fiscal.</p></details></div>
-    </div>
-  </section>
-</main>
-
-<dialog class="ledger-dialog" id="ledger-dialog" aria-labelledby="ledger-form-title">
-  <form id="ledger-form" novalidate autocomplete="off">
-    <h2 id="ledger-form-title">Añadir artículo</h2>
-    <div class="fields">
-      <label class="field field-full"><span>Artículo</span><input name="name" type="text" maxlength="120" placeholder="Chaqueta vaquera Levi’s"></label>
-      <label class="field"><span>Fecha de compra</span><input name="bought" type="date"></label>
-      <label class="field"><span>Lo que te costó</span><input name="cost" type="number" min="0" step="0.01" inputmode="decimal"><small>Incluye arreglos y lo que pagaste para recibirlo.</small></label>
-      <label class="field field-full"><span>Plataforma</span><input name="platform" type="text" maxlength="40" list="ledger-platform-list"></label>
-    </div>
-    <datalist id="ledger-platform-list"><option value="Vinted"><option value="Wallapop"><option value="Mercado Libre"><option value="Facebook Marketplace"><option value="eBay"><option value="Depop"><option value="Poshmark"><option value="Mercari"><option value="Etsy"><option value="Milanuncios"></datalist>
-    <fieldset>
-      <legend>Venta (déjalo vacío si aún no se ha vendido)</legend>
-      <div class="fields">
-        <label class="field"><span>Precio de venta</span><input name="price" type="number" min="0" step="0.01" inputmode="decimal"></label>
-        <label class="field"><span>Fecha de venta</span><input name="sold" type="date"></label>
-        <label class="field"><span>Comisiones</span><input name="fees" type="number" min="0" step="0.01" inputmode="decimal"><small>Revisa la cifra: cuando proponemos una, es aproximada.</small></label>
-        <label class="field"><span>Envío que pagaste tú</span><input name="shipping" type="number" min="0" step="0.01" inputmode="decimal"></label>
-      </div>
-    </fieldset>
-    <p class="ledger-form-error" id="ledger-form-error" role="alert"></p>
-    <div class="form-actions">
-      <button class="button button-primary" type="submit">Guardar</button>
-      <button class="button button-soft" id="ledger-cancel" type="button">Cancelar</button>
-    </div>
-  </form>
-</dialog>
-
-<script type="application/json" id="ledger-i18n">{"lang":"es","locale":"es-ES","currency":"EUR","file":"cuentas-reventa","allYears":"Todos","soldCount":"{n} vendidos","stockCount":"{n} sin vender","edit":"Editar","sell":"Vendido o editar","remove":"Borrar","inStock":"En stock","noPlatform":"Sin plataforma","empty":"Todavía no hay artículos. Añade el primero para ver tu ganancia.","noMatches":"No hay artículos con este filtro.","addTitle":"Añadir artículo","editTitle":"Editar artículo","confirmRemove":"¿Borrar «{name}»? No se puede deshacer.","csv":["Artículo","Plataforma","Fecha de compra","Coste","Fecha de venta","Precio de venta","Comisiones","Envío","Ganancia","Días hasta vender"],"msg":{"saved":"Guardado en este navegador.","removed":"Artículo borrado.","restored":"Copia recuperada: {n} artículos.","badFile":"Ese archivo no es una copia de seguridad válida. Usa el archivo .json que descargaste aquí.","otherCurrency":"Esa copia está en {c}. Cambia la moneda para que coincida y vuelve a intentarlo.","noSave":"El navegador no ha dejado guardar los datos. Comprueba que no estás en modo privado y que hay espacio.","unreadable":"Los datos guardados no se pueden leer. No los hemos tocado; recupera una copia en otro navegador."},"err":{"name":"Escribe el nombre del artículo.","bought":"Pon la fecha de compra.","amount":"Escribe un importe válido, sin signo negativo y con dos decimales como mucho.","cost":"Pon lo que te costó. Si fue gratis, escribe 0.","price":"Pon el precio de venta o borra la fecha.","sold":"Pon la fecha de venta.","order":"La venta no puede ser anterior a la compra."}}</script>
-<script src="assets/ledger.js?v=2" defer></script>
+<h1>Vendidito se ha mudado</h1>
+<p>La nueva dirección es <a href="https://vendidito.storbaz.com/cuentas-para-revendedores">vendidito.storbaz.com/cuentas-para-revendedores</a></p>
+<section id="ledger" hidden>
+<h2>Tus cuentas siguen aquí</h2>
+<p>Tienes <strong id="count"></strong> artículos guardados en este navegador que no pasan solos a la dirección nueva. Para llevártelos:</p>
+<ol>
+<li>Descarga tu copia: <button type="button" id="save">Copia de seguridad</button></li>
+<li>Abre <a href="https://vendidito.storbaz.com/cuentas-para-revendedores" target="_blank" rel="noopener">las cuentas en la dirección nueva</a>.</li>
+<li>Pulsa «Recuperar copia» y elige el archivo que has descargado.</li>
+</ol>
+<p>El archivo se guarda en tu dispositivo. No se envía a ningún sitio.</p>
+</section>
+<section id="draft" hidden>
+<h2>Tu borrador</h2>
+<p>Este borrador se quedó guardado en la dirección antigua. Cópialo si todavía lo necesitas:</p>
+<textarea rows="8" readonly aria-label="Tu borrador"></textarea>
+</section>
+<script>
+if (items) {
+  document.getElementById("count").textContent = items;
+  document.getElementById("ledger").hidden = false;
+  document.getElementById("save").addEventListener("click", () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(ledger, null, 2)], { type: "application/json" }));
+    a.download = "cuentas-reventa.json";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+}
+if (draft?.item) {
+  const labels = {"item":"Artículo","brand":"Marca","model":"Modelo","size":"Talla","color":"Color","zone":"Zona","defects":"Defectos","extras":"Extras","compsMin":"Precio comparable mínimo","compsMax":"Precio comparable máximo"};
+  document.getElementById("draft").hidden = false;
+  document.querySelector("textarea").value = Object.entries(labels).filter(([key]) => draft[key]).map(([key, label]) => label + ": " + draft[key]).join("\n");
+}
+</script>
 </body>
 </html>
